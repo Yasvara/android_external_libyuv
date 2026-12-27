@@ -85,6 +85,10 @@ cc_defaults {
         },
         arm64: {
             cflags: [
+                "-mllvm",
+                "-vectorizer-maximize-bandwidth",
+                "-mllvm",
+                "-enable-machine-outliner=never",
                 "-Xclang -target-feature",
                 // This comment prevents bpfmt from sorting the flags incorrectly.
                 "-Xclang +dotprod",
